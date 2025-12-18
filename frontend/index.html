@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carrefour Excel Price Matcher</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1>Carrefour Excel Price Matcher</h1>
+        <p>Upload your source and target Excel files to auto-fill Carrefour prices.</p>
+      </header>
+
+      <main class="app-main">
+        <form id="uploadForm" class="card" novalidate>
+          <div class="field-group">
+            <label for="sourceExcel" class="field-label">Source Excel (Prix d’achat / Prix de vente)</label>
+            <div class="file-input">
+              <input type="file" id="sourceExcel" name="sourceExcel" accept=".xlsx,.xls" required />
+              <span class="file-label" data-placeholder="Choose source Excel file">Choose source Excel file</span>
+            </div>
+            <p class="field-help">Contains product libellé, PA (prix d’achat unitaire) and PV (prix de vente).</p>
+          </div>
+
+          <div class="field-group">
+            <label for="targetExcel" class="field-label">Target Excel (Catalogue / Listing)</label>
+            <div class="file-input">
+              <input type="file" id="targetExcel" name="targetExcel" accept=".xlsx,.xls" required />
+              <span class="file-label" data-placeholder="Choose target Excel file">Choose target Excel file</span>
+            </div>
+            <p class="field-help">Contains product libellé + columns to fill: PA Carrefour, PV Carrefour Oujda.</p>
+          </div>
+
+          <div class="actions-row">
+            <button type="button" id="previewBtn" class="btn-secondary">
+              <span class="btn-label">Preview Excel files</span>
+            </button>
+            <button type="submit" class="btn-primary">
+              <span class="btn-label">Process & Download</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div id="message" class="message" aria-live="polite"></div>
+
+          <section id="previews" class="previews" aria-label="Excel previews">
+            <div class="preview-card" data-kind="source">
+              <header class="preview-header">
+                <h2>Source Excel preview</h2>
+                <button type="button" class="toggle-preview" data-target="source">
+                  Expand
+                </button>
+              </header>
+              <div class="preview-body" id="sourcePreview"></div>
+            </div>
+
+            <div class="preview-card" data-kind="target">
+              <header class="preview-header">
+                <h2>Target Excel preview</h2>
+                <button type="button" class="toggle-preview" data-target="target">
+                  Expand
+                </button>
+              </header>
+              <div class="preview-body" id="targetPreview"></div>
+            </div>
+          </section>
+        </form>
+      </main>
+
+      <footer class="app-footer">
+        <small>
+          Product names are normalized before matching.
+        </small>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+
